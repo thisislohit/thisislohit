@@ -1,242 +1,45 @@
 @import "tailwindcss";
 
-/*
- * Design tokens — sourced 1:1 from DESIGN_SYSTEM.md Part 2.
- * No raw hex/px value belongs in a component; every value used
- * in markup must trace back to a token defined here.
- */
-:root {
-  /* Color — Time Variance Authority: 1970s bureaucratic brown, TVA orange,
-     filing-cabinet cream paper, with Sacred Timeline gold and branch red. */
-  --color-background: #120a05; /* Burnt-umber void */
-  --color-surface: #1c110a; /* Filing-cabinet brown */
-  --color-surface-elevated: #281910;
-  --color-text-primary: #f3e6c8; /* Aged paper cream */
-  --color-text-secondary: rgba(243, 230, 200, 0.78);
-  --color-text-muted: rgba(214, 186, 144, 0.74);
-  --color-border: rgba(255, 122, 26, 0.3); /* TVA orange hairline */
-  --color-border-subtle: rgba(255, 122, 26, 0.14);
-  --color-border-bright: rgba(255, 122, 26, 0.7);
-  --color-accent-primary: #ff7a1a; /* TVA orange */
-  --color-accent-primary-text: #ff9a4d;
-  --color-accent-utility: #e8b84a; /* Sacred Timeline gold */
-  --color-accent-rare: #f6d98a;
-  --color-error: #e5392b; /* Branch / pruning red (fills, borders) */
-  --color-error-text: #ff7a6b; /* same red, lightened for small text on dark (>= 4.5:1) */
-  --color-error-container: #4a110c;
-  --color-focus: #ffb36b;
-  --color-on-primary: #1a0d05;
-  --color-on-accent-utility: #1a0d05;
-  --color-paper: #e9dcb9; /* Case-file paper */
-  --color-paper-dark: #cdbd93;
-  --color-ink: #2a1608; /* Typewriter ink */
-  --color-crt: #7fd6bd; /* Time-Keeper CRT teal readout */
+/* Product-launch look: true black, near-white type, one accent (Apple blue). */
+@theme {
+  --color-ink: #000000;
+  --color-panel: #0e0e10;
+  --color-panel-2: #1c1c1e;
+  --color-fg: #f5f5f7;
+  --color-fg-2: #a1a1a6;
+  --color-fg-3: #86868b;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-blue: #0071e3;
+  --color-blue-hover: #0077ed;
+  --color-link: #2997ff;
 
-  /* Typography — Space Grotesk / JetBrains Mono / Geist fallback stack */
-  --font-family-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
-  --font-family-body: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
-  --font-family-typed: var(--font-special-elite), "Special Elite", "Courier New", monospace;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
 
-  --font-size-display-xl: 150px;
-  --font-size-display-lg: 96px;
-  --font-size-headline-lg: 64px;
-  --font-size-headline-lg-mobile: 48px;
-
-  /* Hero name treatment — from the updated Hero design the user supplied
-     2026-08-25 (stitch-design/html/hero-v2-availability.html), fluid
-     rather than the discrete mobile/desktop pairs used elsewhere. Reuses
-     existing weight (900, matches font-display-xl), line-height (0.85,
-     matches leading-display-xl) and letter-spacing (-0.06em, matches
-     tracking-display-lg) tokens — only the size itself is new, since none
-     of the existing text-* tokens are fluid/clamp-based. */
-  --font-size-hero-name: clamp(72px, 11vw, 160px);
-
-  /* Mobile display sizes — derived, not in design.md (see DESIGN_SYSTEM.md
-     §1.7). design.md only specifies headline-lg's mobile size (64→48px,
-     a 0.75 ratio); applying that same ratio to display-xl/display-lg keeps
-     the derivation traceable to the one mobile pairing the source design
-     actually gives, rather than an arbitrary new number. */
-  --font-size-display-xl-mobile: 112px; /* 150 * 0.75, rounded */
-  --font-size-display-lg-mobile: 72px; /* 96 * 0.75 */
-  --font-size-body-lg: 20px;
-  --font-size-body-md: 17px;
-  --font-size-metadata: 12px;
-
-  --font-weight-display-xl: 900;
-  --font-weight-display-lg: 800;
-  --font-weight-headline: 700;
-  --font-weight-body: 400;
-  --font-weight-metadata: 600;
-
-  --line-height-display-xl: 0.85;
-  --line-height-display-lg: 0.9;
-  --line-height-headline-lg: 0.95;
-  --line-height-headline-lg-mobile: 1;
-  --line-height-body-lg: 1.6;
-  --line-height-body-md: 1.5;
-  --line-height-metadata: 1;
-
-  --letter-spacing-display-xl: -0.08em;
-  --letter-spacing-display-lg: -0.06em;
-  --letter-spacing-headline-lg: -0.04em;
-  --letter-spacing-headline-lg-mobile: -0.02em;
-  --letter-spacing-body: 0em;
-  --letter-spacing-metadata: 0.15em;
-
-  /* Spacing — from design.md (names match Stitch's own generated classes,
-     e.g. `px-margin-page`, for easy cross-reference with stitch-design/) */
-  --space-margin-page: 4rem; /* desktop */
-  --space-margin-page-mobile: 1rem;
-  --space-gutter: 1.5rem;
-  --space-stack-xl: 8rem;
-  --space-stack-lg: 4rem;
-  --space-stack-md: 2rem;
-
-  /* Spacing — derived micro-scale, DESIGN_SYSTEM.md §1.7 */
-  --space-1: 0.25rem; /* 4px */
-  --space-2: 0.5rem; /* 8px */
-  --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem; /* 16px */
-  --space-6: 1.5rem; /* 24px */
-
-  /* Radius */
-  --radius-none: 0px;
-  --radius-sm: 4px;
-
-  /* Border width */
-  --border-width-hairline: 1px;
-
-  /* Breakpoints — derived, DESIGN_SYSTEM.md §1.7 */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px; /* 12-col grid activates */
-  --breakpoint-xl: 1280px;
-
-  /* Motion */
-  --motion-duration-fast: 120ms;
-  --motion-duration-base: 200ms;
-  --motion-easing-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --motion-hover-translate: 2px; /* list-row arrow hover */
-
-  /* Z-index — derived, DESIGN_SYSTEM.md §1.7 */
-  --z-nav: 40;
-  --z-overlay: 45;
-  --z-dialog: 50;
-
-  /* Shadow — intentionally none, DESIGN_SYSTEM.md §1.7 */
-}
-
-@theme inline {
-  --color-background: var(--color-background);
-  --color-surface: var(--color-surface);
-  --color-text-primary: var(--color-text-primary);
-  --color-text-secondary: var(--color-text-secondary);
-  --color-text-muted: var(--color-text-muted);
-  --color-border: var(--color-border);
-  --color-border-subtle: var(--color-border-subtle);
-  --color-accent-primary: var(--color-accent-primary);
-  --color-accent-primary-text: var(--color-accent-primary-text);
-  --color-accent-utility: var(--color-accent-utility);
-  --color-accent-rare: var(--color-accent-rare);
-  --color-paper: var(--color-paper);
-  --color-paper-dark: var(--color-paper-dark);
-  --color-ink: var(--color-ink);
-  --color-crt: var(--color-crt);
-  --color-error: var(--color-error);
-  --color-error-text: var(--color-error-text);
-  --color-error-container: var(--color-error-container);
-  --color-focus: var(--color-focus);
-  --color-on-primary: var(--color-on-primary);
-  --color-on-accent-utility: var(--color-on-accent-utility);
-
-  /* design.md names one family (Geist) for both display and body — a
-     single `font-sans` utility, not separate `font-display`/`font-body`
-     keys, which would collide with the `font-*` class prefix that
-     font-weight utilities also use (see --font-weight-* below). */
-  --font-sans: var(--font-family-display);
-  --font-mono: var(--font-family-body);
-  --font-typed: var(--font-family-typed);
-  --font-display: var(--font-family-display);
-
-  --text-display-xl: var(--font-size-display-xl);
-  --text-display-lg: var(--font-size-display-lg);
-  --text-display-xl-mobile: var(--font-size-display-xl-mobile);
-  --text-display-lg-mobile: var(--font-size-display-lg-mobile);
-  --text-headline-lg: var(--font-size-headline-lg);
-  --text-headline-lg-mobile: var(--font-size-headline-lg-mobile);
-  --text-hero-name: var(--font-size-hero-name);
-  --text-body-lg: var(--font-size-body-lg);
-  --text-body-md: var(--font-size-body-md);
-  --text-metadata: var(--font-size-metadata);
-
-  /* Font weight — key names deliberately avoid "sans"/any font-family key
-     name above (both namespaces share the `font-*` class prefix). */
-  --font-weight-display-xl: var(--font-weight-display-xl);
-  --font-weight-display-lg: var(--font-weight-display-lg);
-  --font-weight-headline: var(--font-weight-headline);
-  --font-weight-body: var(--font-weight-body);
-  --font-weight-metadata: var(--font-weight-metadata);
-
-  /* Line height (Tailwind's `leading-*` namespace). */
-  --leading-display-xl: var(--line-height-display-xl);
-  --leading-display-lg: var(--line-height-display-lg);
-  --leading-headline-lg: var(--line-height-headline-lg);
-  --leading-headline-lg-mobile: var(--line-height-headline-lg-mobile);
-  --leading-body-lg: var(--line-height-body-lg);
-  --leading-body-md: var(--line-height-body-md);
-
-  /* Letter spacing (Tailwind's `tracking-*` namespace). */
-  --tracking-display-xl: var(--letter-spacing-display-xl);
-  --tracking-display-lg: var(--letter-spacing-display-lg);
-  --tracking-headline-lg: var(--letter-spacing-headline-lg);
-  --tracking-headline-lg-mobile: var(--letter-spacing-headline-lg-mobile);
-  --tracking-body: var(--letter-spacing-body);
-  --tracking-metadata: var(--letter-spacing-metadata);
-
-  --spacing-margin-page: var(--space-margin-page);
-  --spacing-margin-page-mobile: var(--space-margin-page-mobile);
-  --spacing-gutter: var(--space-gutter);
-  --spacing-stack-xl: var(--space-stack-xl);
-  --spacing-stack-lg: var(--space-stack-lg);
-  --spacing-stack-md: var(--space-stack-md);
-  --spacing-1: var(--space-1);
-  --spacing-2: var(--space-2);
-  --spacing-3: var(--space-3);
-  --spacing-4: var(--space-4);
-  --spacing-6: var(--space-6);
-
-  --radius-none: var(--radius-none);
-  --radius-sm: var(--radius-sm);
-
-  /* Breakpoints must be literal values here — @media feature queries
-     can't resolve a var() reference, so these can't be indirected
-     through the :root custom properties above. */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1024px; /* 12-col grid activates */
-  --breakpoint-xl: 1280px;
-
-  --duration-fast: var(--motion-duration-fast);
-  --duration-base: var(--motion-duration-base);
-  --ease-standard: var(--motion-easing-standard);
-
-  --z-nav: var(--z-nav);
-  --z-overlay: var(--z-overlay);
-  --z-dialog: var(--z-dialog);
+  --ease-launch: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html {
-  /* Benefits both nav-link clicks and keyboard-shortcut section jumps.
-     Already overridden to `auto` under prefers-reduced-motion below. */
-  scroll-behavior: smooth;
+  background: var(--color-ink);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-text-primary);
-  font-family: var(--font-family-body);
+  font-feature-settings: "ss01", "cv11";
 }
 
+::selection {
+  background: var(--color-blue);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Lenis smooth scrolling */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -248,17 +51,28 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Custom TVA cursor takes over only on fine pointers once JS has mounted. */
-html.tva-cursor,
-html.tva-cursor a,
-html.tva-cursor button {
-  cursor: none;
+/* contactless rings on the Tap to Pay screen */
+@keyframes nfc-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+.nfc-ring {
+  animation: nfc-ring 2.2s var(--ease-launch) infinite;
 }
 
-/* Visible focus ring always — never outline:none without replacement. */
-:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
+@keyframes blink-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.blink-dot {
+  animation: blink-dot 1.6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -268,298 +82,5 @@ html.tva-cursor button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
   }
-}
-
-/* Hero entrance animation — architecture.md's one named exception to
-   "CSS transitions only, no orchestration": a one-time staggered
-   slide-up-fade on load, matching the animated Hero variant the user
-   picked (stitch-design/html/hero-animated.html) over the static one.
-   Pure CSS (animation-fill-mode: forwards), no JS/IntersectionObserver
-   needed — unlike the source reference's scroll-reveal, this doesn't
-   depend on JS running, and keeps Hero a Server Component. The global
-   prefers-reduced-motion block above already collapses animation-duration
-   to 0.01ms, so reduced-motion users still land on the final (visible)
-   frame instantly rather than needing a separate no-preference guard. */
-@keyframes slide-up-fade {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-up-fade {
-  opacity: 0;
-  animation: slide-up-fade 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-}
-
-.animate-slide-up-fade.delay-100 {
-  animation-delay: 100ms;
-}
-.animate-slide-up-fade.delay-200 {
-  animation-delay: 200ms;
-}
-.animate-slide-up-fade.delay-300 {
-  animation-delay: 300ms;
-}
-.animate-slide-up-fade.delay-400 {
-  animation-delay: 400ms;
-}
-.animate-slide-up-fade.delay-500 {
-  animation-delay: 500ms;
-}
-
-@keyframes line-draw {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.animate-line-draw {
-  transform: scaleX(0);
-  transform-origin: left;
-  animation: line-draw 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-  animation-delay: 300ms;
-}
-
-@keyframes pulse-horizontal {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(4px);
-  }
-}
-
-.animate-pulse-horizontal {
-  animation: pulse-horizontal 2s ease-in-out infinite;
-}
-
-/* Contact's decorative background watermark (2026-08-25, matching
-   stitch-design/html/contact-closing.html) — outlined-only display type,
-   reusing the display-xl size/weight tokens rather than the reference's
-   own one-off 250px value, and --color-border for the stroke so it stays
-   on the existing token system. Purely ornamental (aria-hidden in
-   Contact.tsx), never the only way to reach any real content. */
-.watermark-text {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-border);
-}
-
-/* Logo icon's hover fill-in (2026-08-25) — plain CSS rather than a
-   Tailwind `fill-opacity-*` utility (not part of Tailwind v4's default
-   utility set, so `group-hover:fill-opacity-100` silently did nothing).
-   `.group:hover` scopes it to the containing <svg>, which carries the
-   `group` class itself (see Logo.tsx). */
-.logo-dot {
-  fill-opacity: 0;
-  transition: fill-opacity var(--duration-base) var(--ease-standard);
-}
-
-.group:hover .logo-dot {
-  fill-opacity: 1;
-}
-
-/* =========================================================================
-   TIME VARIANCE AUTHORITY — effects
-   ========================================================================= */
-
-@keyframes tva-flicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 1; }
-  93% { opacity: 0.78; }
-  94% { opacity: 1; }
-  97% { opacity: 0.88; }
-}
-
-@keyframes glitch-a {
-  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
-  10% { clip-path: inset(12% 0 62% 0); transform: translate(-6px, 1px); }
-  20% { clip-path: inset(64% 0 8% 0); transform: translate(5px, -1px); }
-  30% { clip-path: inset(30% 0 40% 0); transform: translate(-3px, 0); }
-  40%, 90% { clip-path: inset(0 0 100% 0); transform: translate(0); }
-  50% { clip-path: inset(80% 0 4% 0); transform: translate(6px, 2px); }
-  60% { clip-path: inset(5% 0 78% 0); transform: translate(-5px, 0); }
-}
-
-@keyframes scan-sweep {
-  0% { transform: translateY(-110%); }
-  100% { transform: translateY(1100%); }
-}
-
-@keyframes ticker {
-  to { transform: translateX(-50%); }
-}
-
-@keyframes thread-flow {
-  to { stroke-dashoffset: -240; }
-}
-
-@keyframes caret {
-  50% { opacity: 0; }
-}
-
-@keyframes door-light {
-  0%, 100% { opacity: 0.75; }
-  50% { opacity: 1; }
-}
-
-.animate-flicker { animation: tva-flicker 6s infinite; }
-.animate-ticker { animation: ticker 38s linear infinite; }
-.animate-caret { animation: caret 1s steps(1) infinite; }
-.animate-thread-flow { animation: thread-flow 6s linear infinite; }
-
-/* Case-file paper — the TVA's filing aesthetic. */
-.tva-paper {
-  position: relative;
-  color: var(--color-ink);
-  background:
-    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.35), transparent 55%),
-    repeating-linear-gradient(0deg, rgba(42, 22, 8, 0.035) 0 1px, transparent 1px 3px),
-    var(--color-paper);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 24px 48px -16px rgba(0, 0, 0, 0.7);
-}
-.tva-paper::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  box-shadow: inset 0 0 60px rgba(120, 76, 30, 0.28);
-}
-
-.tva-panel {
-  background: linear-gradient(180deg, rgba(40, 25, 16, 0.94), rgba(22, 13, 7, 0.96));
-  border: 1px solid var(--color-border);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4) inset, 0 20px 50px -24px rgba(0, 0, 0, 0.9);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-.tva-panel:hover {
-  border-color: var(--color-border-bright);
-  box-shadow: 0 0 40px -8px rgba(255, 122, 26, 0.25), 0 20px 50px -24px rgba(0, 0, 0, 0.9);
-}
-
-/* Perforated TVA label edge. */
-.tva-perf {
-  background-image: radial-gradient(circle, var(--color-background) 3px, transparent 3.5px);
-  background-size: 14px 14px;
-  background-repeat: repeat-y;
-}
-
-.tva-stripes {
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--color-accent-primary) 0 10px,
-    var(--color-ink) 10px 20px
-  );
-}
-
-.glow-orange { filter: drop-shadow(0 0 10px rgba(255, 122, 26, 0.7)); }
-.glow-gold { filter: drop-shadow(0 0 10px rgba(232, 184, 74, 0.7)); }
-.glow-text-orange { text-shadow: 0 0 18px rgba(255, 122, 26, 0.55), 0 0 42px rgba(255, 122, 26, 0.25); }
-
-/* ONE static atmosphere layer (replaces separate grain / scanlines / vignette
-   elements): film grain is baked from an SVG once into a tiled image, then
-   scanlines and vignette are stacked as gradients on the same element. No
-   animation and no blend modes, so the compositor never re-blends it. */
-.tva-overlay {
-  background-image:
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.65) 100%),
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0 1px, transparent 1px 3px),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.09'/></svg>");
-  background-size: auto, auto, 160px 160px;
-}
-
-/* Glitch text — duplicates data-text on pseudo-elements. It plays two short
-   bursts on load and again on hover, instead of animating forever (a
-   permanent clip-path animation forces main-thread style + paint each frame). */
-.glitch { position: relative; display: inline-block; }
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  clip-path: inset(0 0 100% 0);
-}
-.glitch::before {
-  color: var(--color-accent-primary);
-  animation: glitch-a 1.1s steps(1) 2;
-  animation-delay: 1s;
-}
-.glitch::after {
-  color: var(--color-crt);
-  animation: glitch-a 1.1s steps(1) 2 reverse;
-  animation-delay: 1.15s;
-}
-.glitch:hover::before { animation: glitch-a 0.7s steps(1) infinite; }
-.glitch:hover::after { animation: glitch-a 0.7s steps(1) infinite reverse; }
-
-@keyframes tva-spin { to { transform: rotate(360deg); } }
-.tva-ring-spin { animation: tva-spin 48s linear infinite; will-change: transform; }
-@keyframes tva-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.animate-float { animation: tva-float 3.2s ease-in-out infinite; }
-
-.outline-text {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--color-accent-primary);
-}
-
-.watermark-text {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--color-border);
-}
-
-.logo-dot {
-  fill-opacity: 0;
-  transition: fill-opacity var(--duration-base) var(--ease-standard);
-}
-.group:hover .logo-dot { fill-opacity: 1; }
-
-::selection { background: var(--color-accent-primary); color: var(--color-on-primary); }
-
-/* Boot overlay is hidden unless the head script flagged a first visit. */
-.boot-overlay { display: none; }
-html[data-boot="play"] .boot-overlay { display: flex; }
-html[data-boot="play"] body { overflow: hidden; }
-
-@media (prefers-reduced-motion: reduce) {
-  .glitch::before, .glitch::after { display: none; }
-}
-
-/* Pruning: each tagged block crumbles away (ash + blur + upward drift) with
-   its own --prune-delay, stays gone through the "void", then re-forms. */
-@keyframes prune-away {
-  0% { opacity: 1; filter: none; transform: none; }
-  25% { opacity: 1; filter: brightness(2.2) saturate(2) sepia(1) hue-rotate(-15deg); transform: scale(1.01); }
-  100% { opacity: 0; filter: blur(16px) brightness(1.5); transform: translateY(-48px) scale(0.94) skewX(5deg); }
-}
-/* The gathered golden light: blocks return gold-washed, then settle into TVA orange. */
-@keyframes prune-in {
-  0% { opacity: 0; filter: blur(14px) brightness(2.4) sepia(1) saturate(3); transform: translateY(40px) scale(0.96); }
-  45% { opacity: 1; filter: blur(2px) brightness(1.6) sepia(0.6) saturate(1.6); transform: translateY(6px) scale(1); }
-  100% { opacity: 1; filter: none; transform: none; }
-}
-html[data-prune="away"] .prune-target,
-html[data-prune="void"] .prune-target {
-  animation: prune-away 0.9s cubic-bezier(0.5, 0, 0.8, 0.3) var(--prune-delay, 0s) forwards;
-}
-html[data-prune="back"] .prune-target {
-  animation: prune-in 1.1s cubic-bezier(0.19, 1, 0.22, 1) var(--prune-delay, 0s) both;
-}
-
-@keyframes cap-in {
-  from { opacity: 0; transform: translateY(14px); letter-spacing: 0.4em; }
-  to { opacity: 1; transform: none; }
-}
-
-/* Dark, thin scrollbars to match the TVA panels. */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 122, 26, 0.5) transparent;
 }

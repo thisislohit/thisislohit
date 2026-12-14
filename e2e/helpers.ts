@@ -1,29 +1,22 @@
 import type { Page } from "@playwright/test";
 
-// Skip the first-visit boot overlay so tests start on the stage.
-export async function gotoStage(page: Page, path = "/") {
-  await page.addInitScript(() => {
-    try {
-      sessionStorage.setItem("tva-booted", "1");
-    } catch {}
-  });
+export const SECTIONS = ["top", "work", "tap-to-pay", "side-project", "skills", "contact"] as const;
+
+// Open the page and wait for the hero to be on screen.
+export async function gotoHome(page: Page, path = "/") {
   await page.goto(path);
-  if (!/^\/(#.*)?$/.test(path)) {
-    await page.locator("h1, h2").first().waitFor({ state: "visible" });
-    return;
-  }
-  // nodes pin themselves once the backdrop has published positions
-  await page.locator('button[aria-label^="Case Files"]').waitFor({ state: "attached" });
-  await page.waitForFunction(() => {
-    const b = document.querySelector('button[aria-label^="Case Files"]') as HTMLElement | null;
-    return !!b && /translate3d/.test(b.style.transform);
-  });
+  await page.getByRole("heading", { level: 1 }).waitFor({ state: "visible" });
 }
 
-export const NODES = [
-  { id: "file", label: "Variant File", title: "Variant File" },
-  { id: "work", label: "Case Files", title: "Case Files" },
-  { id: "experience", label: "Incident Log", title: "Incident Log" },
-  { id: "skills", label: "Temporal Loom", title: "Temporal Loom" },
-  { id: "contact", label: "Time Door", title: "The Time Door" },
-] as const;
+// Jump (no smooth scroll) to a point `frac` of the way through a section's scroll range.
+export async function scrollInto(page: Page, id: string, frac = 0) {
+  await page.evaluate(
+    ([id, frac]) => {
+      const el = document.getElementById(id as string)!;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top + (frac as number) * Math.max(0, el.offsetHeight - window.innerHeight));
+    },
+    [id, frac] as const,
+  );
+  await page.waitForTimeout(900);
+}

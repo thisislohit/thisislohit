@@ -24,6 +24,6 @@ export default defineConfig({
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], channel: "chrome", viewport: { width: 1440, height: 900 } } },
-    { name: "mobile", use: { ...devices["Pixel 7"], channel: "chrome" }, testMatch: /(responsive|stage|routes)\.spec\.ts/ },
+    { name: "mobile", use: { ...devices["Pixel 7"], channel: "chrome" }, testMatch: /(responsive|launch|routes)\.spec\.ts/ },
   ],
 });

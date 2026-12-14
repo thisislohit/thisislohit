@@ -2,11 +2,9 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const alt = "Lohit — Flutter Engineer";
 
-// Reuses the real, already-approved Hero copy and tokens directly, rather
-// than inventing separate marketing imagery — the OG preview should match
-// what the page itself actually says (design.md's "no gradients, no
-// decorative UI" rule applies here too).
+// The hero, as a share card.
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -16,35 +14,18 @@ export default function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
+          alignItems: "center",
           justifyContent: "center",
-          background: "#f7f7f3",
-          color: "#111111",
-          padding: "80px",
+          background: "radial-gradient(circle at 50% 120%, #0a3a78 0%, #000 60%)",
+          color: "#f5f5f7",
           fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            fontSize: 22,
-            fontWeight: 600,
-            letterSpacing: "0.1em",
-            textTransform: "uppercase",
-            color: "rgba(17,17,17,0.7)",
-            marginBottom: 28,
-          }}
-        >
-          Lohit Satya Sai Kuntamukkala
+        <div style={{ fontSize: 34, color: "#a1a1a6" }}>Flutter Architect &amp; Mobile Engineer</div>
+        <div style={{ display: "flex", fontSize: 190, fontWeight: 700, letterSpacing: -10, lineHeight: 1.05 }}>
+          Lohit<span style={{ color: "#2997ff" }}>.</span>
         </div>
-        <div
-          style={{
-            fontSize: 128,
-            fontWeight: 900,
-            letterSpacing: "-0.04em",
-            lineHeight: 0.95,
-          }}
-        >
-          Flutter Developer.
-        </div>
+        <div style={{ fontSize: 40, fontWeight: 600, marginTop: 10 }}>Payments &amp; hospitality apps that have to work.</div>
       </div>
     ),
     { ...size },
