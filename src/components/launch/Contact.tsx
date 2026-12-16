@@ -45,7 +45,7 @@ export function Contact() {
       </section>
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-6 py-6 text-[12px] text-fg-3 sm:flex-row">
-          <span>© {new Date().getFullYear()} Lohit Satya Sai Kuntamukkala</span>
+          <span>© {new Date().getFullYear()} Kuntamukkala Lohit Satya Sai</span>
           <span>Flutter Engineer · Hyderabad</span>
         </div>
       </footer>

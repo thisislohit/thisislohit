@@ -52,10 +52,14 @@ export function Hero() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.1, ease: EASE }}
-            className="mt-1 font-semibold leading-[0.95] tracking-[-0.045em]"
-            style={{ fontSize: "clamp(64px, min(15vw, 17svh), 168px)" }}
+            className="mt-1.5 font-semibold leading-[0.98] tracking-[-0.04em]"
           >
-            Lohit<span className="text-link">.</span>
+            <span className="block text-[clamp(18px,3vw,34px)] font-medium tracking-[-0.02em] text-fg-2">
+              Kuntamukkala
+            </span>
+            <span className="block text-[clamp(30px,7.8vw,104px)] tracking-[-0.045em]">
+              Lohit Satya Sai<span className="text-link">.</span>
+            </span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -142,8 +146,9 @@ function HomeScreen() {
             <span className="flex h-[5.2cqw] w-[5.2cqw] items-center justify-center rounded-full bg-[#0a84ff] text-[2.8cqw] font-bold">L</span>
           </div>
           <div>
-            <div className="text-[7.2cqw] font-semibold leading-none tracking-tight">Lohit</div>
-            <div className="mt-[1.2cqw] text-[2.9cqw] font-medium text-white/70">Flutter Architect</div>
+            <div className="text-[2.5cqw] font-medium leading-tight text-white/65">Kuntamukkala</div>
+            <div className="mt-[0.6cqw] text-[4.6cqw] font-semibold leading-tight tracking-tight">Lohit Satya Sai</div>
+            <div className="mt-[1cqw] text-[2.7cqw] font-medium text-white/70">Flutter Architect</div>
           </div>
           <div className="flex items-center gap-[1.4cqw] text-[2.7cqw] font-medium text-white/80">
             <span className="h-[1.8cqw] w-[1.8cqw] rounded-full bg-[#30d158]" />

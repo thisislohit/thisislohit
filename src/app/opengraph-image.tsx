@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Lohit — Flutter Engineer";
+export const alt = "Kuntamukkala Lohit Satya Sai — Flutter Engineer";
 
 // The hero, as a share card.
 export default function OpengraphImage() {
@@ -21,11 +21,12 @@ export default function OpengraphImage() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ fontSize: 34, color: "#a1a1a6" }}>Flutter Architect &amp; Mobile Engineer</div>
-        <div style={{ display: "flex", fontSize: 190, fontWeight: 700, letterSpacing: -10, lineHeight: 1.05 }}>
-          Lohit<span style={{ color: "#2997ff" }}>.</span>
+        <div style={{ fontSize: 30, color: "#86868b" }}>Flutter Architect &amp; Mobile Engineer</div>
+        <div style={{ fontSize: 42, fontWeight: 500, color: "#a1a1a6", marginTop: 18 }}>Kuntamukkala</div>
+        <div style={{ display: "flex", fontSize: 112, fontWeight: 700, letterSpacing: -5, lineHeight: 1.05 }}>
+          Lohit Satya Sai<span style={{ color: "#2997ff" }}>.</span>
         </div>
-        <div style={{ fontSize: 40, fontWeight: 600, marginTop: 10 }}>Payments &amp; hospitality apps that have to work.</div>
+        <div style={{ fontSize: 36, fontWeight: 600, marginTop: 16 }}>Payments &amp; hospitality apps that have to work.</div>
       </div>
     ),
     { ...size },

@@ -9,9 +9,9 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 // Deployed on Netlify for now; swap to https://thisislohit.dev once the
 // domain is pointed (sitemap.ts and robots.ts use the same URL).
 const SITE_URL = "https://thisislohit.netlify.app";
-const TITLE = "Lohit — Flutter Engineer";
+const TITLE = "Kuntamukkala Lohit Satya Sai — Flutter Engineer";
 const DESCRIPTION =
-  "Lohit Satya Sai Kuntamukkala, a Hyderabad-based Flutter engineer building payments and hospitality apps that have to work: point of sale, Tap to Pay, live order screens and white-label platforms.";
+  "Kuntamukkala Lohit Satya Sai, a Hyderabad-based Flutter engineer building payments and hospitality apps that have to work: point of sale, Tap to Pay, live order screens and white-label platforms.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
